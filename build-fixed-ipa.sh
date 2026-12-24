@@ -101,6 +101,7 @@ old_s3e_seed=$(python3 "$script_dir/tools/s3e_data.py" get-seed "$executable_pat
     fc6fbda9 c0035fd6
 "$script_dir/tools/patch_binary_bytes.py" "$executable_path" 0xbf338 \
     f657bda9f44f01a9 60008052c0035fd6
+python3 "$script_dir/tools/patch_multiplayer_addresses.py" "$executable_path"
 python3 "$script_dir/tools/s3e_data.py" reencrypt "$executable_path" \
     --old-seed "$old_s3e_seed"
 
